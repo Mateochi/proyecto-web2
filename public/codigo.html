@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revisor de Codigo</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Google Analytics (Reemplazar G-XXXXXXXXXX con tu ID real) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="brand">Asesor de Inversiones y Revisor de Codigo</div>
+        <div class="brand-sub">Estudiante: Mateo Chica Parra</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="inversiones.html">Inversiones</a></li>
+          <li><a href="codigo.html" class="active">Revisor de Codigo</a></li>
+          <li><a href="historial.html">Historial</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Revisor de Codigo</h1>
+    <p>Pega un fragmento de codigo y obtendras observaciones organizadas en cuatro categorias.</p>
+
+    <form id="form-codigo">
+      <div class="form-row">
+        <label for="lenguaje">Lenguaje</label>
+        <select id="lenguaje" name="lenguaje">
+          <option value="javascript">JavaScript</option>
+          <option value="python">Python</option>
+          <option value="html">HTML</option>
+          <option value="css">CSS</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="codigo">Fragmento de codigo</label>
+        <textarea id="codigo" name="codigo" rows="18" placeholder="Pega aqui el codigo a revisar..."></textarea>
+      </div>
+      <button type="submit">Revisar codigo</button>
+    </form>
+
+    <div id="mensaje"></div>
+
+    <section id="resultado" class="resultado hidden">
+      <h2>Observaciones</h2>
+      <p id="res-fuente-analisis" style="font-size: 0.8rem; color: #718096; font-style: italic; margin-bottom: 1rem;"></p>
+      <div class="bloques-revision">
+        <div class="bloque-rev">
+          <h4>1. Estructura general</h4>
+          <ul id="bloque-estructura"></ul>
+        </div>
+        <div class="bloque-rev">
+          <h4>2. Claridad y nombres</h4>
+          <ul id="bloque-claridad"></ul>
+        </div>
+        <div class="bloque-rev">
+          <h4>3. Posibles errores</h4>
+          <ul id="bloque-errores"></ul>
+        </div>
+        <div class="bloque-rev">
+          <h4>4. Sugerencias de mejora</h4>
+          <ul id="bloque-sugerencias"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Programacion Web II &mdash; Docente: Javier Ochoa
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

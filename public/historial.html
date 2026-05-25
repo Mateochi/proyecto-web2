@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historial</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Google Analytics (Reemplazar G-XXXXXXXXXX con tu ID real) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="brand">Asesor de Inversiones y Revisor de Codigo</div>
+        <div class="brand-sub">Estudiante: Mateo Chica Parra</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="inversiones.html">Inversiones</a></li>
+          <li><a href="codigo.html">Revisor de Codigo</a></li>
+          <li><a href="historial.html" class="active">Historial</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Historial de consultas</h1>
+    <p>Aqui se muestran las consultas previas guardadas en la base de datos local.</p>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="inversiones">Consultas financieras</button>
+      <button class="tab" data-tab="codigo">Revisiones de codigo</button>
+    </div>
+
+    <section id="tab-inversiones" class="tab-content">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Simbolo</th>
+            <th>Perfil</th>
+            <th>Precio</th>
+            <th>Cambio %</th>
+            <th>Detalle</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-inversiones"></tbody>
+      </table>
+    </section>
+
+    <section id="tab-codigo" class="tab-content" style="display: none;">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Lenguaje</th>
+            <th>Fragmento</th>
+            <th>Detalle</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-codigo"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Modal para ver detalle de un registro -->
+  <div class="modal-bg" id="modal-bg">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-titulo">Detalle</h3>
+        <button class="modal-close" id="modal-close" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer>
+    Programacion Web II &mdash; Docente: Javier Ochoa
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
