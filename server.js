@@ -459,6 +459,12 @@ app.use((err, req, res, next) => {
 });
 
 // Finalmente, encendemos el servidor en el puerto indicado y nos quedamos "escuchando" peticiones.
-app.listen(PORT, () => {
-  console.log(`🚀 Servidor corriendo exitosamente en http://localhost:${PORT}`);
-});
+if (process.env.VERCEL) {
+  // En Vercel (entorno Serverless), no usamos app.listen, sino que exportamos la app
+  module.exports = app;
+} else {
+  // En tu computadora local sí necesitamos app.listen
+  app.listen(PORT, () => {
+    console.log(`🚀 Servidor corriendo exitosamente en http://localhost:${PORT}`);
+  });
+}
